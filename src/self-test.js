@@ -1,0 +1,15 @@
+'use strict';
+const assert = require('assert');
+const { parseCommand, HELP } = require('./commands');
+const { itemId } = require('./catalog');
+const { building } = require('./buildings');
+assert.strictEqual(parseCommand('zdobądź drewno 16').type, 'gather');
+assert.strictEqual(parseCommand('zdobadz zelazo 5').item, 'iron_ingot');
+assert.strictEqual(parseCommand('chodź za mną').type, 'follow');
+assert.strictEqual(parseCommand('buduj dom').building, 'dom');
+assert.strictEqual(parseCommand('scraftuj pochodnie 16').count, 16);
+assert.strictEqual(itemId('kamienny kilof'), 'stone_pickaxe');
+assert.ok(building('dom').blocks.length > 100);
+assert.ok(building('wieza').blocks.length > 100);
+assert.ok(HELP.length >= 5);
+console.log('BananMCBot self-test OK');

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>BananMCBot</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">🍌</div><div><h1>BananMCBot</h1><p>Bot do Minecrafta sterowany polskimi komendami czatu</p></div>
+<div id="conn" class="badge off">Offline</div></header>
+<main>
+<section class="card">
+<h2>Połączenie</h2>
+<div class="tabs"><button id="tabLan" class="tab active">LAN (swój świat)</button><button id="tabServer" class="tab">Serwer</button></div>
+<label>Adres serwera <input id="host" value="localhost" disabled></label>
+<label>Port <input id="port" type="number" placeholder="port z czatu gry, np. 12345"></label>
+<label>Nick bota <input id="username" value="BananMCBot"></label>
+<label>Twój nick w grze <input id="owner" placeholder="np. ToNieBanan_"></label>
+<label>Wersja gry <select id="version"><option value="auto">Automatycznie</option><option>1.21.11</option><option>1.21.10</option><option>1.21.8</option><option>1.21.4</option><option>1.21.1</option><option>1.20.4</option></select></label>
+<label>Logowanie <select id="auth"><option value="offline">Bez konta (LAN / serwer offline)</option><option value="microsoft">Microsoft (serwer premium)</option></select></label>
+<p class="hint">LAN: w grze Esc → Open to LAN → Start LAN World i wpisz port z czatu. Serwer premium wymaga logowania Microsoft kontem z Minecraftem.</p>
+<div class="row"><button id="connect" class="primary">▶ Połącz bota</button><button id="disconnect">Rozłącz</button></div>
+<div class="stats">
+<div>❤️ HP<b id="hp">–</b></div><div>🍗 Głód<b id="food">–</b></div>
+<div>📍 Pozycja<b id="pos">–</b></div><div>⚙ Zadanie<b id="task">–</b></div>
+</div>
+<h3>Ekwipunek bota</h3><div id="inv" class="inv">Bot nie jest w grze.</div>
+</section>
+<section class="card grow">
+<h2>Szybkie komendy</h2>
+<div class="quick">
+<button data-cmd="pomoc">Pomoc</button><button data-cmd="tu">Tu</button>
+<button data-cmd="chodz za mna">Chodź za mną</button><button data-cmd="ochraniaj">Ochraniaj mnie</button>
+<button data-cmd="zdobadz drewno 16">Zdobądź drewno 16</button><button data-cmd="zdobadz kamien 32">Zdobądź kamień 32</button>
+<button data-cmd="scraftuj stol">Scraftuj stół</button><button data-cmd="scraftuj pochodnie 16">Scraftuj pochodnie</button>
+<button data-cmd="buduj dom">Buduj dom</button><button data-cmd="buduj wieza">Buduj wieżę</button>
+<button data-cmd="buduj farma">Buduj farmę</button><button data-cmd="buduj zagroda">Buduj zagrodę</button>
+<button data-cmd="baza">Ustaw bazę</button><button data-cmd="idz do bazy">Idź do bazy</button>
+<button data-cmd="jedz">Jedz</button><button data-cmd="zaloz">Załóż zbroję</button>
+<button data-cmd="stop" class="danger">■ STOP</button>
+</div>
+<h2>Czat i log</h2>
+<div id="log"></div>
+<div class="row"><input id="cmd" placeholder="Komenda dla bota, np. zdobadz zelazo 5"><button id="send" class="primary">Wyślij</button></div>
+<p class="hint">W grze pisz komendy na czacie. Na serwerze: /msg BananMCBot pomoc. Polskie znaki są opcjonalne.</p>
+</section>
+</main>
+<script src="renderer.js"></script>
+</body></html>

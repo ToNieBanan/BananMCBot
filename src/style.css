@@ -1,0 +1,18 @@
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:radial-gradient(circle at 80% 0,#5a4300,#141007 55%);color:#fff7d6;min-height:100vh}
+header{display:flex;align-items:center;gap:14px;padding:8px 20px;background:rgba(0,0,0,.55);border-bottom:3px solid #ffd21f}
+.logo{font-size:36px}h1{margin:0;color:#ffd21f;font-size:32px;letter-spacing:.5px}header p{margin:2px 0 0;color:#ffe98a}
+.badge{margin-left:auto;padding:8px 14px;border-radius:999px;font-weight:700;background:#3a3a3a}.badge.on{background:#1d7a1d}.badge.off{background:#7a1d1d}
+main{display:flex;gap:16px;padding:14px;align-items:flex-start;height:calc(100vh - 72px);overflow:auto}.card{background:rgba(20,16,4,.88);border:2px solid #8a6d00;border-radius:16px;padding:16px;width:400px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.card.grow{flex:1;width:auto}h2{margin:4px 0 12px;color:#ffd21f}h3{color:#ffe98a}
+label{display:block;margin:7px 0;font-size:14px}input,select{width:100%;margin-top:4px;padding:7px 10px;border-radius:10px;border:2px solid #8a6d00;background:#241b02;color:#fff7d6;font-size:15px}
+input:disabled{opacity:.45}.hint{font-size:13px;color:#d8c67a;line-height:1.45}
+button{padding:10px 14px;border-radius:12px;border:2px solid #8a6d00;background:#2b2103;color:#ffe98a;font-weight:700;cursor:pointer}
+button:hover{background:#4a3800;border-color:#ffd21f}.primary{background:#ffd21f;color:#241b02}.primary:hover{background:#ffe14d}
+.danger{background:#8f1d1d;color:#fff;border-color:#ff6b6b}.row{display:flex;gap:10px}.row input{flex:1}
+.tabs{display:flex;gap:8px}.tab.active{background:#ffd21f;color:#241b02}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.stats div{background:#241b02;border:1px solid #8a6d00;border-radius:12px;padding:9px;font-size:13px}
+.stats b{display:block;font-size:17px;color:#ffd21f;margin-top:2px;word-break:break-word}
+.inv{font-size:13px;line-height:1.6;color:#ffe98a;max-height:120px;overflow:auto}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#log{height:235px;overflow:auto;background:#0d0a02;border:2px solid #8a6d00;border-radius:12px;padding:10px;font-family:Consolas,monospace;font-size:13px;line-height:1.55;white-space:pre-wrap}
+@media(max-width:900px){main{flex-direction:column}.card{width:100%}}
