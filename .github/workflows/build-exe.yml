@@ -39,7 +39,7 @@ jobs:
           $p = Start-Process $exe.FullName -ArgumentList '--self-test' -PassThru
           if (-not $p.WaitForExit(120000)) { $p.Kill(); throw 'Exe self-test timeout' }
           if ($p.ExitCode -ne 0) { throw "Exe self-test exit $($p.ExitCode)" }
-          Copy-Item $exe.FullName dist/BananMCBot.exe -Force
+          if ($exe.Name -ne 'BananMCBot.exe') { Copy-Item $exe.FullName dist/BananMCBot.exe -Force }
       - name: Publish release v1.0
         uses: softprops/action-gh-release@v2
         with:
