@@ -1,0 +1,52 @@
+name: Build BananMCBot.exe
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build-bananmcbot
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Test
+        timeout-minutes: 5
+        run: npm test
+      - name: Self-test
+        timeout-minutes: 3
+        run: npm run self-test
+      - name: Build exe
+        timeout-minutes: 15
+        run: npm run dist
+      - name: Test exe launch
+        timeout-minutes: 3
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem dist -Filter *.exe | Select-Object -First 1
+          if (-not $exe) { throw 'Brak exe w dist' }
+          if ($exe.Length -lt 10000000) { throw 'Exe za male' }
+          $p = Start-Process $exe.FullName -ArgumentList '--self-test' -PassThru
+          if (-not $p.WaitForExit(120000)) { $p.Kill(); throw 'Exe self-test timeout' }
+          if ($p.ExitCode -ne 0) { throw "Exe self-test exit $($p.ExitCode)" }
+          Copy-Item $exe.FullName dist/BananMCBot.exe -Force
+      - name: Publish release v1.0
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          name: BananMCBot v1.0
+          body: |
+            BananMCBot - bot do Minecrafta sterowany polskimi komendami czatu.
+            LAN i serwer, zbieranie, crafting, budowanie, chodzenie za graczem.
+            Pobierz BananMCBot.exe i uruchom.
+          files: dist/BananMCBot.exe
